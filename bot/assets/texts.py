@@ -21,17 +21,22 @@ class Texts(FrozenModel):
 
 # Keyboard texts
 class StartKeyboard(FrozenModel):
-    btn1: str
-    btn2: str
+    buy: str
+    refresh: str
+    profile: str
+    language: str
+    info: str
+    support: str
+    connect: str
 
 
-class Keyboards:
+class KeyboardsTexts(FrozenModel):
     start: StartKeyboard
 
 
 class LanguageTexts(FrozenModel):
     texts: Texts
-    keyboards: Keyboards
+    keyboards_texts: KeyboardsTexts
 
 
 # All texts
@@ -44,3 +49,11 @@ class AllTexts(FrozenModel):
 
 
 all_texts = AllTexts.model_validate(data)
+
+
+def get_texts(lang: str) -> Texts:
+    return all_texts.get(lang=lang).texts
+
+
+def keyboard_texts(lang: str) -> KeyboardsTexts:
+    return all_texts.get(lang=lang).keyboards_texts

@@ -1,15 +1,31 @@
 en:
   texts:
-    start: Hello!
-  keyboard:
+    start: |
+      <b>{emoji_hello} Welcome to main menu!
+
+      Choose the action:</b>
+  keyboards_texts:
     start: 
-      btn1: Button 1 text
-      btn2: Button 2 text
+      buy: Buy VPN
+      refresh: Refsresh GB
+      profile: Profile
+      language: Language
+      info: Information
+      support: Support
+      connect: Connect
       
 ru:
   texts:
-    start: Привет!
-  keyboard:
+    start: | 
+      <b>{emoji_hello} Добро пожаловать в главное меню!
+
+      Выберите действие:</b>
+  keyboards_texts:
     start:
-      btn1: Текст кнопки 1
-      btn2: Текст кнопки 2
+      buy: Купить VPN
+      refresh: Обновить ГБ
+      profile: Профиль
+      language: Язык
+      info: Информация
+      support: Поддержка
+      connect: Подключиться

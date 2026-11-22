@@ -10,6 +10,6 @@ router = Router()
 router.message.filter(F.from_user.id.in_(ADMIN_IDS))
 router.callback_query.filter(F.from_user.id.in_(ADMIN_IDS))
 
-router.include_routers(
-    # Some admin routers
-)
+# router.include_routers(
+#     # Some admin routers
+# )
