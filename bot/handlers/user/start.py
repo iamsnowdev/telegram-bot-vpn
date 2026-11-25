@@ -18,7 +18,7 @@ router = Router(name=__name__)
 # Command start deep_link(referal)
 @router.message(CommandStart(
     deep_link=True,
-    magic=F.args.startswith("r_")
+    magic=F.args.regexp(r"^r_[A-Z]{8}$")
 ))
 async def cmd_start_ref(message: Message) -> None:
     telegram_id = message.from_user.id
@@ -52,7 +52,10 @@ async def cmd_start_ref(message: Message) -> None:
 async def cmd_start(message: Message) -> None:
     telegram_id = message.from_user.id
 
-    user_data = await create_user(telegram_id=telegram_id)
+    user_data = await create_user(
+        telegram_id=telegram_id,
+        lang=message.from_user.language_code
+    )
     lang = user_data.lang
 
     caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
@@ -63,11 +66,6 @@ async def cmd_start(message: Message) -> None:
         caption=caption,
         reply_markup=keyboard
     )
-
-
-@router.message()
-async def any_message(message: Message):
-    print(message.from_user.language_code)
 
 
 @router.message(F.photo)

@@ -4,6 +4,8 @@ en:
       <b>{emoji_hello} Welcome to main menu!
 
       Choose the action:</b>
+    buy: <b>{emoji_time} Select the subscription period:</b>
+
   keyboards_texts:
     start: 
       buy: Buy VPN
@@ -13,6 +15,12 @@ en:
       info: Information
       support: Support
       connect: Connect
+    buy:
+      months_1: 1 month - {months_1_cost} ₽
+      months_3: 3 months - {months_3_cost} ₽
+      months_6: 6 months - {months_6_cost} ₽
+      months_12: 12 months - {months_12_cost} ₽
+      back: Back
       
 ru:
   texts:
@@ -20,6 +28,8 @@ ru:
       <b>{emoji_hello} Добро пожаловать в главное меню!
 
       Выберите действие:</b>
+    buy: <b>{emoji_time} Выберите период подписки:</b>
+
   keyboards_texts:
     start:
       buy: Купить VPN
@@ -29,3 +39,9 @@ ru:
       info: Информация
       support: Поддержка
       connect: Подключиться
+    buy:
+      months_1: 1 месяц - {months_1_cost} ₽
+      months_3: 3 месяца - {months_3_cost} ₽
+      months_6: 6 месяцев - {months_6_cost} ₽
+      months_12: 12 месяцев - {months_12_cost} ₽
+      back: Назад

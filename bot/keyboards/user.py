@@ -37,3 +37,38 @@ def get_start(
         keyboard.insert(0, [connect_btn])
 
     return InlineKeyboardMarkup(inline_keyboard=keyboard)
+
+
+def get_buy(
+    lang: str,
+    months_1: str,
+    months_3: str,
+    months_6: str,
+    months_12: str
+) -> InlineKeyboardMarkup:
+    texts = keyboard_texts(lang=lang).buy
+
+    months_1_cost = texts.months_1.format(months_1_cost=months_1)
+    months_3_cost = texts.months_3.format(months_3_cost=months_3)
+    months_6_cost = texts.months_6.format(months_6_cost=months_6)
+    months_12_cost = texts.months_12.format(months_12_cost=months_12)
+
+    keyboard = [
+        [
+            InlineKeyboardButton(text=months_1_cost, callback_data="buy:months_1")
+        ],
+        [
+            InlineKeyboardButton(text=months_3_cost, callback_data="buy:months_3")
+        ],
+        [
+            InlineKeyboardButton(text=months_6_cost, callback_data="buy:months_6")
+        ],
+        [
+            InlineKeyboardButton(text=months_12_cost, callback_data="buy:months_12")
+        ],
+        [
+            InlineKeyboardButton(text=texts.back, callback_data="start", icon_custom_emoji_id=emoji.BACK.emoji_id)
+        ]
+    ]
+
+    return InlineKeyboardMarkup(inline_keyboard=keyboard)

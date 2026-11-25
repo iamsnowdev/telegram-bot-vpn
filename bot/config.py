@@ -15,6 +15,12 @@ class Config(BaseSettings):
     admin_ids: list[int]
     support_username: str
 
+    # Prices
+    months_1: str
+    months_3: str
+    months_6: str
+    months_12: str
+
     # Database
     db_url: PostgresDsn
 

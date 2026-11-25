@@ -17,6 +17,7 @@ class FrozenModel(BaseModel):
 # Message texts
 class Texts(FrozenModel):
     start: str
+    buy: str
 
 
 # Keyboard texts
@@ -30,8 +31,17 @@ class StartKeyboard(FrozenModel):
     connect: str
 
 
+class BuyKeyboard(FrozenModel):
+    months_1: str
+    months_3: str
+    months_6: str
+    months_12: str
+    back: str
+
+
 class KeyboardsTexts(FrozenModel):
     start: StartKeyboard
+    buy: BuyKeyboard
 
 
 class LanguageTexts(FrozenModel):
