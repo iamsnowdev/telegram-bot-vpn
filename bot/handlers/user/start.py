@@ -6,7 +6,10 @@ from bot.assets import images, emoji
 from bot.assets.texts import get_texts
 from bot.keyboards import user as kb_user
 
-from bot.database.requests import db_tools
+from bot.database.tools import (
+    get_user,
+    create_user
+)
 
 
 router = Router(name=__name__)
@@ -21,22 +24,20 @@ async def cmd_start_ref(message: Message) -> None:
     telegram_id = message.from_user.id
     referer_refname = message.text.split()[1][2:]
 
-    db_referer = await db_tools.get_user(refname=referer_refname)
-    db_user = await db_tools.get_user(telegram_id=telegram_id)
+    referer_data = await get_user(refname=referer_refname)
+    referer = 0
+    
+    if referer_data is not None:
+        referer = referer_data.referer
 
-    if db_user is None:
-        if db_referer is not None:
-            referer = db_referer.telegram_id
+    user_data = await create_user(
+        telegram_id=telegram_id,
+        lang=message.from_user.language_code,
+        referer=referer
+    )
 
-        db_user = await db_tools.create_user(
-            telegram_id=telegram_id,
-            lang=message.from_user.language_code,
-            referer=referer
-        )
-
-    lang = db_user.lang
-    caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
-    keyboard = kb_user.get_start(lang=lang)
+    caption = get_texts(lang=user_data.lang).start
+    keyboard = kb_user.get_start(lang=user_data.lang)
 
     await message.answer_photo(
         photo=images.START,
