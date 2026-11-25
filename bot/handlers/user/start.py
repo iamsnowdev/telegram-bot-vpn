@@ -35,9 +35,10 @@ async def cmd_start_ref(message: Message) -> None:
         lang=message.from_user.language_code,
         referer=referer
     )
+    lang = user_data.lang
 
-    caption = get_texts(lang=user_data.lang).start
-    keyboard = kb_user.get_start(lang=user_data.lang)
+    caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
+    keyboard = kb_user.get_start(lang=lang)
 
     await message.answer_photo(
         photo=images.START,
@@ -51,15 +52,9 @@ async def cmd_start_ref(message: Message) -> None:
 async def cmd_start(message: Message) -> None:
     telegram_id = message.from_user.id
 
-    db_user = await db_tools.get_user(telegram_id=telegram_id)
+    user_data = await create_user(telegram_id=telegram_id)
+    lang = user_data.lang
 
-    if db_user is None:
-        db_user = await db_tools.create_user(
-            telegram_id=telegram_id,
-            lang=message.from_user.language_code
-        )
-
-    lang = db_user.lang
     caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
     keyboard = kb_user.get_start(lang=lang)
 
