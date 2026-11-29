@@ -24,6 +24,10 @@ class Config(BaseSettings):
     # Database
     db_url: PostgresDsn
 
+    # Remnawave
+    remna_domain: str
+    remna_token: str
+
     # Settings
     debug: bool = False
 
