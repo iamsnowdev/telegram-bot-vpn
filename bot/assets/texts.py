@@ -17,6 +17,7 @@ class FrozenModel(BaseModel):
 # Message texts
 class Texts(FrozenModel):
     start: str
+    trial: str
     buy: str
 
 

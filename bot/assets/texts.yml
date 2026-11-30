@@ -4,6 +4,11 @@ en:
       <b>{emoji_hello} Welcome to main menu!
 
       Choose the action:</b>
+    trial: |
+      <b>{emoji_hello} Welcome to main menu!
+      {emoji_gift} The {trial_duration}-day trial subscription has been activated!
+      
+      Choose the action:</b>
     buy: <b>{emoji_time} Select the subscription period:</b>
 
   keyboards_texts:
@@ -26,6 +31,11 @@ ru:
   texts:
     start: | 
       <b>{emoji_hello} Добро пожаловать в главное меню!
+
+      Выберите действие:</b>
+    trial: |
+      <b>{emoji_hello} Добро пожаловать в главное меню!
+      {emoji_gift} Пробная подписка на {trial_duration} дней была активирована!
 
       Выберите действие:</b>
     buy: <b>{emoji_time} Выберите период подписки:</b>

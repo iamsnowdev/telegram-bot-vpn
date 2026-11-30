@@ -1,6 +1,12 @@
+from datetime import datetime, timedelta, timezone
+
+from aiohttp.client_exceptions import ClientResponseError
+
 from aiogram import Router, F
 from aiogram.types import Message
 from aiogram.filters import CommandStart
+
+from bot.config import config
 
 from bot.assets import images, emoji
 from bot.assets.texts import get_texts
@@ -10,6 +16,9 @@ from bot.database.tools import (
     get_user,
     create_user
 )
+
+from bot.services.remnawave.client import remnawave_client
+from bot.services.remnawave.enums import UserStatus
 
 
 router = Router(name=__name__)
@@ -28,7 +37,8 @@ async def cmd_start_ref(message: Message) -> None:
     referer = 0
     
     if referer_data is not None:
-        referer = referer_data.referer
+        if referer_data.telegram_id != telegram_id:
+            referer = referer_data.telegram_id
 
     user_data = await create_user(
         telegram_id=telegram_id,
@@ -37,8 +47,43 @@ async def cmd_start_ref(message: Message) -> None:
     )
     lang = user_data.lang
 
-    caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
-    keyboard = kb_user.get_start(lang=lang)
+    caption = ""
+
+    try:
+        remna_user = (await remnawave_client.get_user_by_username(
+            username=f"{config.remna_prefix}{telegram_id}"
+        )).response
+    except ClientResponseError as client_err:
+        if client_err.status != 404:
+            raise
+
+        expire_at = (datetime.now(timezone.utc) + timedelta(days=config.trial_duration)).isoformat()
+        remna_user = (await remnawave_client.create_user(
+            username=f"{config.remna_prefix}{telegram_id}",
+            expire_at=expire_at,
+            traffic_limit_bytes=config.traffic_limit_bytes,
+            hwid_device_limit=config.hwid_device_limit,
+            active_internal_squads=config.active_internal_squads
+        )).response
+        caption = get_texts(lang=lang).trial.format(
+            emoji_hello=emoji.HELLO.html,
+            emoji_gift=emoji.GIFT.html,
+            trial_duration=config.trial_duration
+        )
+
+    if (
+        datetime.now(timezone.utc) < datetime.fromisoformat(remna_user.expire_at)
+        and remna_user.status != UserStatus.DISABLED
+    ):
+        subscription_url = remna_user.subscription_url
+    else:
+        subscription_url = ""
+
+    caption = caption or get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
+    keyboard = kb_user.get_start(
+        lang=lang,
+        subscription_url=subscription_url
+    )
 
     await message.answer_photo(
         photo=images.START,
@@ -58,8 +103,44 @@ async def cmd_start(message: Message) -> None:
     )
     lang = user_data.lang
 
-    caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
-    keyboard = kb_user.get_start(lang=lang)
+    caption = ""
+
+    try:
+        remna_user = (await remnawave_client.get_user_by_username(
+            username=f"{config.remna_prefix}{telegram_id}"
+        )).response
+    except ClientResponseError as client_err:
+        if client_err.status != 404:
+            raise
+
+        expire_at = (datetime.now(timezone.utc) + timedelta(days=config.trial_duration)).isoformat()
+        remna_user = (await remnawave_client.create_user(
+            username=f"{config.remna_prefix}{telegram_id}",
+            expire_at=expire_at,
+            traffic_limit_bytes=config.traffic_limit_bytes,
+            hwid_device_limit=config.hwid_device_limit,
+            active_internal_squads=config.active_internal_squads
+        )).response
+        caption = get_texts(lang=lang).trial.format(
+            emoji_hello=emoji.HELLO.html,
+            emoji_gift=emoji.GIFT.html,
+            trial_duration=config.trial_duration
+        )
+
+    if (
+        datetime.now(timezone.utc) < datetime.fromisoformat(remna_user.expire_at)
+        and remna_user.status != UserStatus.DISABLED
+    ):
+        subscription_url = remna_user.subscription_url
+    else:
+        subscription_url = ""
+
+
+    caption = caption or get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
+    keyboard = kb_user.get_start(
+        lang=lang,
+        subscription_url=subscription_url
+    )
 
     await message.answer_photo(
         photo=images.START,

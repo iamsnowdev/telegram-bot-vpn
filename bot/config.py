@@ -27,6 +27,13 @@ class Config(BaseSettings):
     # Remnawave
     remna_domain: str
     remna_token: str
+    remna_prefix: str
+
+    # Remnawave user standart values
+    traffic_limit_bytes: int = 268_435_456_000
+    hwid_device_limit: int = 5
+    active_internal_squads: list[str]
+    trial_duration: int = 7
 
     # Settings
     debug: bool = False

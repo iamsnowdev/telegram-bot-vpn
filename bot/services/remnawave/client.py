@@ -35,7 +35,7 @@ class RemnawaveClient:
         self.api_url = f"{domain.rstrip('/')}/api"
         self.token = token
 
-    def headers(self):
+    def headers(self) -> dict[str, str]:
         return {
             "Content-Type": "application/json",
             "Authorization": f"Bearer {self.token}"
