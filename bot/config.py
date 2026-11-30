@@ -16,10 +16,10 @@ class Config(BaseSettings):
     support_username: str
 
     # Prices
-    months_1: str = 199
-    months_3: str = 529
-    months_6: str = 999
-    months_12: str = 1890
+    months_1: int = 199
+    months_3: int = 529
+    months_6: int = 999
+    months_12: int = 1890
 
     # Database
     db_url: PostgresDsn
