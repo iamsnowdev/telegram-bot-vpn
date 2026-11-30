@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from aiohttp.client_exceptions import ClientResponseError
 
 from aiogram import Router, F
-from aiogram.types import Message
+from aiogram.types import Message, CallbackQuery, InputMediaPhoto
 from aiogram.filters import CommandStart
 
 from bot.config import config
@@ -145,6 +145,40 @@ async def cmd_start(message: Message) -> None:
     await message.answer_photo(
         photo=images.START,
         caption=caption,
+        reply_markup=keyboard
+    )
+
+
+@router.callback_query(F.data=="start")
+async def call_start(callback: CallbackQuery):
+    telegram_id = callback.from_user.id
+
+    user_data = await get_user(telegram_id=telegram_id)
+    lang = user_data.lang
+
+    remna_user = (await remnawave_client.get_user_by_username(
+        f"{config.remna_prefix}{telegram_id}"
+    )).response
+
+    if (
+        datetime.now(timezone.utc) < datetime.fromisoformat(remna_user.expire_at)
+        and remna_user.status != UserStatus.DISABLED
+    ):
+        subscription_url = remna_user.subscription_url
+    else:
+        subscription_url = ""
+
+    caption = get_texts(lang=lang).start.format(emoji_hello=emoji.HELLO.html)
+    keyboard = kb_user.get_start(
+        lang=lang,
+        subscription_url=subscription_url
+    )
+
+    await callback.message.edit_media(
+        media=InputMediaPhoto(
+            media=images.START,
+            caption=caption
+        ),
         reply_markup=keyboard
     )
 
